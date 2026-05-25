@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nosotros - Lácteos Jordan</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CONFIGURACIÓN GENERAL Y VARIABLES (IDÉNTICAS) */
+        :root {
+            --primary-blue: #1d52d4;
+            --dark-blue: #0b2559;
+            --text-color: #334155;
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR (IDÉNTICO) */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: #ffffff;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark-blue);
+            line-height: 1;
+        }
+
+        .logo-text span {
+            color: var(--primary-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            color: var(--primary-blue);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 24px;
+            color: var(--dark-blue);
+            cursor: pointer;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px; right: -8px;
+            background-color: var(--primary-blue);
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 1px 6px;
+            border-radius: 10px;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .main-content {
+            max-width: 1200px;
+            margin: 100px auto 60px auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            color: var(--dark-blue);
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        /* SECCIÓN SOBRE NOSOTROS */
+        .about-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            color: var(--dark-blue);
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .about-text p {
+            color: var(--text-color);
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .about-img {
+            height: 350px;
+            background-image: url('https://images.unsplash.com/photo-1596733430284-f7437764b1a9?q=80&w=600');
+            background-size: cover;
+            background-position: center;
+            border-radius: 16px;
+            background-color: #e2e8f0;
+        }
+
+        /* GRID DE MISIÓN, VISIÓN Y VALORES */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .info-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            background-color: #e0ebff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 24px;
+            margin: 0 auto 20px auto;
+        }
+
+        .info-card h3 {
+            color: var(--dark-blue);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .info-card p {
+            color: #64748b;
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+
+        /* SIDEBAR DEL CARRITO (IDÉNTICO) */
+        .cart-sidebar {
+            position: fixed;
+            top: 0; right: -380px; width: 380px; height: 100%;
+            background: white; box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+            z-index: 1100; display: flex; flex-direction: column;
+            transition: right 0.3s ease;
+        }
+
+        .cart-sidebar.open { right: 0; }
+
+        .cart-header {
+            padding: 20px; border-bottom: 1px solid var(--border-color);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .cart-header h3 { color: var(--dark-blue); font-size: 18px; }
+        .close-cart { font-size: 24px; cursor: pointer; color: #64748b; }
+
+        .cart-body { padding: 20px; flex-grow: 1; overflow-y: auto; }
+        .cart-empty-msg { color: #94a3b8; text-align: center; margin-top: 30px; font-size: 14px; }
+
+        .cart-item {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #f1f5f9;
+        }
+
+        .cart-item-details h4 { font-size: 14px; color: var(--dark-blue); margin-bottom: 2px; }
+        .cart-item-details span { font-size: 13px; color: #64748b; }
+
+        .cart-item-right { display: flex; align-items: center; gap: 15px; }
+        .cart-item-price { font-weight: 600; color: var(--primary-blue); font-size: 14px; }
+        .btn-delete-item { color: #ef4444; cursor: pointer; font-size: 16px; }
+
+        .cart-footer {
+            padding: 20px; border-top: 1px solid var(--border-color); background: #f8fafc;
+        }
+
+        .total-container {
+            display: flex; justify-content: space-between; font-weight: 700;
+            font-size: 18px; color: var(--dark-blue); margin-bottom: 15px;
+        }
+
+        .btn-checkout {
+            width: 100%; background: var(--primary-blue); color: white; border: none;
+            padding: 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 15px;
+            transition: background 0.3s;
+        }
+
+        .btn-checkout:hover { background-color: #1541aa; }
+
+        /* RESPONSIVO */
+        @media (max-width: 900px) {
+            .about-section { grid-template-columns: 1fr; gap: 20px; padding: 25px; }
+            .info-grid { grid-template-columns: 1fr; }
+            .nav-menu { display: none; }
+        }
+        @media (max-width: 480px) {
+            .cart-sidebar { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-text">lacteos <span>jordan</span></div>
+            </a>
+            
+            <nav class="nav-menu">
+                <a href="inicio.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="nosotros.html" class="active">Nosotros</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="cart-icon" id="cartBtn">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        
+        <div class="page-header">
+            <h1>Quiénes Somos</h1>
+            <p>Conoce la historia detrás de nuestra pasión por el campo</p>
+        </div>
+
+        <section class="about-section">
+            <div class="about-text">
+                <h2>Nuestra Historia</h2>
+                <p>En <strong>Lácteos Jordan</strong> nacimos con un propósito claro: rescatar el valor de lo natural y llevar la frescura del campo directamente a los hogares de nuestras familias.</p>
+                <p>Lo que comenzó como un pequeño proyecto local basado en la tradición ganadera, hoy se ha transformado en una empresa comprometida con altos estándares de calidad, tecnología limpia y procesos pasteurizados que garantizan la pureza en cada gota de leche, queso y derivado que producimos.</p>
+            </div>
+            <div class="about-img"></div>
+        </section>
+
+        <section class="info-grid">
+            
+            <div class="info-card">
+                <div class="info-icon-wrapper">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <h3>Nuestra Misión</h3>
+                <p>Producir y comercializar lácteos de la más alta calidad alimentaria de forma responsable, promoviendo el bienestar y la nutrición saludable de nuestros clientes mediante procesos transparentes.</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon-wrapper">
+                    <i class="fa-solid fa-eye"></i>
+                </div>
+                <h3>Nuestra Visión</h3>
+                <p>Ser reconocidos como la marca líder en productos lácteos naturales de la región, destacándonos por la innovación sostenible, el apoyo a los productores locales y la frescura impecable de nuestro catálogo.</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon-wrapper">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <h3>Nuestros Valores</h3>
+                <p>Trabajamos bajo los pilares de la honestidad, el compromiso ambiental, el respeto al consumidor y la pasión por entregar alimentos puros que cuidan y nutren a toda tu familia.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Mi Carrito de Compras</h3>
+            <span class="close-cart" id="closeCart">&times;</span>
+        </div>
+        <div class="cart-body" id="cartItemsContainer">
+            <p class="cart-empty-msg">No has añadido productos aún.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-container">
+                <span>Total:</span>
+                <span id="totalMonto">$0</span>
+            </div>
+            <button class="btn-checkout" onclick="finalizarCompra()">Realizar Pedido</button>
+        </div>
+    </div>
+
+    <script>
+        let carrito = [];
+
+        const cartBtn = document.getElementById('cartBtn');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const closeCart = document.getElementById('closeCart');
+        const cartItemsContainer = document.getElementById('cartItemsContainer');
+        const cartCount = document.getElementById('cartCount');
+        const totalMonto = document.getElementById('totalMonto');
+
+        cartBtn.addEventListener('click', () => cartSidebar.classList.add('open'));
+        closeCart.addEventListener('click', () => cartSidebar.classList.remove('open'));
+
+        // Cargar estado inicial vacío
+        function actualizarCarritoUI() {
+            cartCount.innerText = "0";
+            cartItemsContainer.innerHTML = '<p class="cart-empty-msg">No has añadido productos aún.</p>';
+            totalMonto.innerText = "$0";
+        }
+
+        function finalizarCompra() {
+            alert('El carrito está vacío. Ve a la página de productos para añadir lácteos.');
+        }
+        
+        actualizarCarritoUI();
+    </script>
+</body>
+</html>
